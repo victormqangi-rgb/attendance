@@ -1,120 +1,207 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Online Lesson Attendance</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f2f2f2;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victor Mwangi | Online Typing Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff3d81;
+    --yellow: #ffd23f;
+    --blue: #2f6bff;
+    --teal: #12d6b0;
+    --green: #25d366;
+    --ink: #1b1340;
+    --paper: #fffaf0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 1.05rem;
+  }
+  h1, h2, h3 { font-family: 'Bricolage Grotesque', system-ui, sans-serif; line-height: 1.1; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-        .container {
-            background: white;
-            padding: 20px;
-            width: 400px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 5vw; background: var(--ink); color: #fff;
+    position: sticky; top: 0; z-index: 10;
+  }
+  nav .logo { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 1.2rem; }
+  nav .links a {
+    color: #fff; text-decoration: none; font-weight: 600; margin-left: 1.5rem;
+    padding-bottom: 2px; border-bottom: 3px solid transparent;
+  }
+  nav .links a:hover { border-color: var(--yellow); }
 
-        h2 {
-            text-align: center;
-            margin-bottom: 15px;
-        }
+  /* Section 1: Personal info */
+  #about {
+    background: var(--yellow);
+    padding: 5rem 5vw;
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center;
+  }
+  #about h1 { font-size: clamp(2.8rem, 8vw, 5.5rem); font-weight: 800; letter-spacing: -0.02em; }
+  #about h1 span { display: block; color: var(--pink); }
+  #about .tagline { font-size: 1.3rem; font-weight: 600; margin: 1.2rem 0; max-width: 34ch; }
+  #about p.bio { max-width: 58ch; }
+  .btn {
+    display: inline-block; margin-top: 1.6rem; padding: .9rem 1.8rem;
+    background: var(--ink); color: #fff; font-weight: 700; text-decoration: none;
+    border-radius: 999px; border: 3px solid var(--ink);
+    transition: background .2s, color .2s;
+  }
+  .btn:hover { background: var(--pink); border-color: var(--pink); }
 
-        input, button {
-            width: 100%;
-            padding: 10px;
-            margin: 6px 0;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-        }
+  .card-info {
+    background: #fff; border: 4px solid var(--ink); border-radius: 24px;
+    padding: 1.8rem; box-shadow: 10px 10px 0 var(--blue);
+  }
+  .card-info h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+  .card-info dl { display: grid; grid-template-columns: auto 1fr; gap: .6rem 1rem; }
+  .card-info dt { font-weight: 800; color: var(--blue); }
+  .card-info dd { word-break: break-word; }
+  .card-info a { color: var(--ink); font-weight: 600; }
 
-        button {
-            background: #2e86de;
-            color: white;
-            border: none;
-            cursor: pointer;
-            font-size: 16px;
-        }
+  /* Section 2: Services */
+  #services { background: var(--blue); color: #fff; padding: 5rem 5vw; }
+  #services h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); margin-bottom: .6rem; }
+  #services .intro { max-width: 55ch; margin-bottom: 2.5rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+  .service {
+    background: #fff; color: var(--ink); border-radius: 20px; padding: 1.6rem;
+    border-top: 10px solid var(--c);
+  }
+  .service:nth-child(1) { --c: var(--pink); }
+  .service:nth-child(2) { --c: var(--yellow); }
+  .service:nth-child(3) { --c: var(--teal); }
+  .service:nth-child(4) { --c: var(--pink); }
+  .service:nth-child(5) { --c: var(--yellow); }
+  .service:nth-child(6) { --c: var(--teal); }
+  .service h3 { font-size: 1.3rem; margin-bottom: .5rem; }
 
-        button:hover {
-            background: #1b4f72;
-        }
+  .contact {
+    margin-top: 3rem; background: var(--teal); color: var(--ink);
+    border-radius: 24px; padding: 2rem; text-align: center;
+  }
+  .contact h3 { font-size: 1.8rem; margin-bottom: .5rem; }
+  .contact .btn { background: var(--ink); margin: 1.6rem .4rem 0; }
+  .contact .btn:hover { background: var(--pink); border-color: var(--pink); }
+  .contact .btn.whatsapp { background: var(--green); border-color: var(--ink); color: var(--ink); }
+  .contact .btn.whatsapp:hover { background: #fff; border-color: var(--ink); color: var(--ink); }
 
-        table {
-            width: 100%;
-            margin-top: 15px;
-            border-collapse: collapse;
-            font-size: 14px;
-        }
+  /* Floating WhatsApp button */
+  .wa-float {
+    position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 20;
+    display: flex; align-items: center; gap: .5rem;
+    background: var(--green); color: var(--ink); font-weight: 800; text-decoration: none;
+    padding: .8rem 1.2rem; border-radius: 999px; border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform .15s;
+  }
+  .wa-float:hover { transform: translateY(-3px); }
+  .wa-float svg { width: 22px; height: 22px; fill: var(--ink); }
 
-        th, td {
-            border: 1px solid #ddd;
-            padding: 6px;
-            text-align: center;
-        }
+  footer { background: var(--ink); color: #fff; text-align: center; padding: 1.5rem 1.5rem 5rem; font-size: .95rem; }
 
-        th {
-            background: #eee;
-        }
-    </style>
+  @media (max-width: 760px) {
+    #about { grid-template-columns: 1fr; padding: 3rem 6vw; }
+    #services { padding: 3rem 6vw; }
+    nav .links a { margin-left: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .wa-float { transition: none; }
+  }
+</style>
 </head>
 <body>
 
-<div class="container">
-    <h2>Lesson Attendance</h2>
+<nav>
+  <div class="logo">Victor Mwangi</div>
+  <div class="links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+  </div>
+</nav>
 
-    <input type="text" id="name" placeholder="Student Name">
-    <input type="text" id="reg" placeholder="Registration Number">
-    <input type="text" id="lesson" placeholder="Lesson / Subject">
+<!-- SECTION 1: PERSONAL INFO -->
+<section id="about">
+  <div>
+    <h1>Hi, I’m <span>Victor Mwangi</span></h1>
+    <p class="tagline">Professional online typist. Fast, accurate and on time.</p>
+    <p class="bio">
+      I type documents for clients online, turning handwritten notes, scanned files and recordings into clean, error-free text.
+      I take every job seriously, keep your information private and deliver by the deadline we agree on.
+    </p>
+    <a class="btn" href="#services">See my services</a>
+  </div>
 
-    <button onclick="markAttendance()">Mark Attendance</button>
+  <aside class="card-info">
+    <h2>Personal info</h2>
+    <dl>
+      <dt>Name</dt><dd>Victor Mwangi</dd>
+      <dt>Profession</dt><dd>Online typist</dd>
+      <dt>Location</dt><dd>Kenya</dd>
+      <dt>Email</dt><dd><a href="mailto:victormqangi@gmail.com">victormqangi@gmail.com</a></dd>
+      <dt>Phone</dt><dd><a href="tel:+254710348428">0710 348 428</a></dd>
+    </dl>
+  </aside>
+</section>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Reg No</th>
-                <th>Lesson</th>
-                <th>Time</th>
-            </tr>
-        </thead>
-        <tbody id="records">
-        </tbody>
-    </table>
-</div>
+<!-- SECTION 2: SERVICES -->
+<section id="services">
+  <h2>My services</h2>
+  <p class="intro">Send me your work and get back neat, accurate text you can use right away.</p>
 
-<script>
-    function markAttendance() {
-        let name = document.getElementById("name").value;
-        let reg = document.getElementById("reg").value;
-        let lesson = document.getElementById("lesson").value;
+  <div class="grid">
+    <div class="service">
+      <h3>Document typing</h3>
+      <p>Letters, reports, essays and assignments typed in Word or Google Docs.</p>
+    </div>
+    <div class="service">
+      <h3>Handwritten to digital</h3>
+      <p>Notes, forms and manuscripts converted into clean typed text.</p>
+    </div>
+    <div class="service">
+      <h3>Audio transcription</h3>
+      <p>Interviews, meetings and lectures written out word for word.</p>
+    </div>
+    <div class="service">
+      <h3>Data entry</h3>
+      <p>Accurate entry of records and figures into spreadsheets and forms.</p>
+    </div>
+    <div class="service">
+      <h3>CVs and cover letters</h3>
+      <p>Professional, well-formatted job applications ready to send.</p>
+    </div>
+    <div class="service">
+      <h3>Proofreading</h3>
+      <p>Spelling, grammar and formatting checked before you submit.</p>
+    </div>
+  </div>
 
-        if (name === "" || reg === "" || lesson === "") {
-            alert("Please fill all fields");
-            return;
-        }
+  <div class="contact">
+    <h3>Have a typing job for me?</h3>
+    <p>Send me the details and I will reply with a quote and delivery time.</p>
+    <a class="btn whatsapp" href="https://wa.me/254710348428?text=Hello%20Victor%2C%20I%20need%20a%20typing%20service." target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <a class="btn" href="tel:+254710348428">Call 0710 348 428</a>
+    <a class="btn" href="mailto:victormqangi@gmail.com">Email Victor</a>
+  </div>
+</section>
 
-        let time = new Date().toLocaleString();
+<footer>© <span id="yr"></span> Victor Mwangi. All rights reserved.</footer>
 
-        let table = document.getElementById("records");
-        let row = table.insertRow();
+<!-- Floating WhatsApp button -->
+<a class="wa-float" href="https://wa.me/254710348428?text=Hello%20Victor%2C%20I%20need%20a%20typing%20service." target="_blank" rel="noopener" aria-label="Chat with Victor on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+  WhatsApp
+</a>
 
-        row.insertCell(0).innerHTML = name;
-        row.insertCell(1).innerHTML = reg;
-        row.insertCell(2).innerHTML = lesson;
-        row.insertCell(3).innerHTML = time;
-
-        document.getElementById("name").value = "";
-        document.getElementById("reg").value = "";
-        document.getElementById("lesson").value = "";
-    }
-</script>
-
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 </body>
 </html>
